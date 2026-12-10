@@ -44,7 +44,25 @@
       ]
     },
     {
-      "source": "/(flutter\\.js|flutter_bootstrap\\.js|main\\.dart\\.(js|wasm|mjs)|.*\\.wasm|.*\\.mjs|.*\\.part\\.js)",
+      "source": "/(flutter.js|flutter_bootstrap.js|main.dart.js|main.dart.wasm|main.dart.mjs)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/main.dart_module(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/main.dart.js_(.*)",
       "headers": [
         {
           "key": "Cache-Control",
