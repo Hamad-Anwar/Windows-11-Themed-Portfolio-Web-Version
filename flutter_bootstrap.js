@@ -53,7 +53,7 @@ window.startPortfolio = function () {
   // One engine only. Force CanvasKit renderer mode.
   _flutter.loader.load({
     serviceWorkerSettings: {
-      serviceWorkerVersion: "1012547029" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */
+      serviceWorkerVersion: "3776749663" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */
     },
     config: {
       renderer: "canvaskit"
