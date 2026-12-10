@@ -44,7 +44,7 @@
       ]
     },
     {
-      "source": "/(flutter.js|flutter_bootstrap.js|main.dart.js)",
+      "source": "/(flutter\\.js|flutter_bootstrap\\.js|main\\.dart\\.(js|wasm|mjs)|.*\\.wasm|.*\\.mjs|.*\\.part\\.js)",
       "headers": [
         {
           "key": "Cache-Control",

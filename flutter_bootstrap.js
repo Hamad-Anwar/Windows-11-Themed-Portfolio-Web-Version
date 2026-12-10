@@ -38,7 +38,8 @@ addEventListener("message", eventListener);
 if (!window._flutter) {
   window._flutter = {};
 }
-_flutter.buildConfig = {"engineRevision":"4d35714800b9266b6693a58e1225ecd7e9e45ed7","wasmHashes":{"wimp.wasm":"01d9aac38a88f55db167d4318932f568a421a1a402b13585789bedecf5f731fd","webparagraph/canvaskit.wasm":"01f0337c620a2afe20b92578ab5ec8db8e5bb6eccdef751d30bac9d1d683988e","skwasm.wasm":"eee8d9962314004a929380cfcc44ccdec7319710647529265fb9abd3a05cc2a7","chromium/canvaskit.wasm":"e269e717aad848981ed07db8573b4f7923ccd557d2e696f2944f541f4ff3df9f","canvaskit.wasm":"f3c2ff164f324217ebe1d84900110e425c0195fc63f34e8b58de842a047e0c1c","skwasm_heavy.wasm":"7f038b46cf04e0237a80a506cfab62af7195d487a4a00949c99274737a88373b"},"builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"},{}]};
+_flutter.buildConfig = {"engineRevision":"4d35714800b9266b6693a58e1225ecd7e9e45ed7","wasmHashes":{"wimp.wasm":"01d9aac38a88f55db167d4318932f568a421a1a402b13585789bedecf5f731fd","webparagraph/canvaskit.wasm":"01f0337c620a2afe20b92578ab5ec8db8e5bb6eccdef751d30bac9d1d683988e","skwasm.wasm":"eee8d9962314004a929380cfcc44ccdec7319710647529265fb9abd3a05cc2a7","chromium/canvaskit.wasm":"e269e717aad848981ed07db8573b4f7923ccd557d2e696f2944f541f4ff3df9f","canvaskit.wasm":"f3c2ff164f324217ebe1d84900110e425c0195fc63f34e8b58de842a047e0c1c","skwasm_heavy.wasm":"7f038b46cf04e0237a80a506cfab62af7195d487a4a00949c99274737a88373b","main.dart_module4.wasm":"b4cf1dbb190cd3c859fa746dc7df825838b07e9e2a3ef722e0269a798d7fc86b","main.dart_module3.wasm":"d9ed93873e59398d084afe64e0b92d484c8a311b4907169c97cccf73d3283305","main.dart_module2.wasm":"a2e8626c307fce1cc4caeee76e7060101fb4fa6c2febfe43d6ff4f1cdae29960","main.dart_module1.wasm":"91957f3c44d572c071b270c4d79cd46c7864d5124b7b823c42920364cfe9a95c","main.dart.wasm":"914ef854de837cd4209f29f309a12857ae486ef971c51388ce9c7520c44b3515"},"builds":[{"compileTarget":"dart2wasm","renderer":"skwasm","mainWasmPath":"main.dart.wasm","jsSupportRuntimePath":"main.dart.mjs"},{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}]};
+_flutter.supportsDart2Wasm = (WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,95,1,120,0]))&&WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))&&!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,2,23,1,14,119,97,115,109,58,106,115,45,115,116,114,105,110,103,4,99,97,115,116,0,0]),{"builtins":["js-string"]})&&WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,13,1,11,0,2,64,31,64,1,2,0,11,11,11])));
 
 
 window.startPortfolio = function () {
@@ -50,13 +51,10 @@ window.startPortfolio = function () {
     window.updateSplashProgress(10, "Loading Flutter engine...");
   }
 
-  // One engine only. Force CanvasKit renderer mode.
+  // One engine only. Prefer WASM (Skwasm) with automatic CanvasKit JS fallback.
   _flutter.loader.load({
     serviceWorkerSettings: {
-      serviceWorkerVersion: "3776749663" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */
-    },
-    config: {
-      renderer: "canvaskit"
+      serviceWorkerVersion: "3709956553" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */
     },
     onEntrypointLoaded: function (engineInitializer) {
       if (window.updateSplashProgress) {
